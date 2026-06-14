@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Fixe la racine du workspace (plusieurs lockfiles détectés sur la machine).
+  turbopack: {
+    root: path.join(__dirname),
+  },
+  images: {
+    qualities: [75, 90],
+  },
 };
 
 export default nextConfig;
